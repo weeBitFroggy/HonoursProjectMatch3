@@ -15,8 +15,6 @@ namespace Match3
             type = LevelType.Timer;
 
             hud.SetLevelType(type);
-            hud.SetScore(currentScore);
-            hud.SetTarget(targetScore);
             hud.SetRemaining($"{timeInSeconds / 60}:{timeInSeconds % 60:00}");
         }
 
@@ -28,14 +26,7 @@ namespace Match3
 
             if (timeInSeconds - _timer <= 0)
             {
-                if (currentScore >= targetScore)
-                {
-                    GameWin();
-                }
-                else
-                {
-                    GameLose();
-                }
+                GameDone();
             }
         }
 	

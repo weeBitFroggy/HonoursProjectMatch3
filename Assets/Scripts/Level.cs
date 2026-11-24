@@ -16,28 +16,33 @@ namespace Match3
 
         protected int currentScore;
 
-        private bool _didWin;
+        //private bool _didWin;
 
         private void Start()
         {
-            hud.SetScore(currentScore);
         }
 
         public LevelType Type => type;
 
-        protected virtual void GameWin()
+        //protected virtual void GameWin()
+        //{
+        //    gameGrid.GameOver();
+        //    _didWin = true;
+        //    StartCoroutine(WaitForGridFill());
+        //}
+
+        protected virtual void GameDone()
         {
             gameGrid.GameOver();
-            _didWin = true;
             StartCoroutine(WaitForGridFill());
         }
 
-        protected virtual void GameLose()
-        {        
-            gameGrid.GameOver();
-            _didWin = false;
-            StartCoroutine(WaitForGridFill());
-        }
+        //protected virtual void GameLose()
+        //{        
+        //    gameGrid.GameOver();
+        //    _didWin = false;
+        //    StartCoroutine(WaitForGridFill());
+        //}
     
         public virtual void OnMove()
         {
@@ -46,7 +51,6 @@ namespace Match3
         public virtual void OnPieceCleared(GamePiece piece)
         {
             currentScore += piece.score;
-            hud.SetScore(currentScore);
         }
 
         protected virtual IEnumerator WaitForGridFill()
@@ -56,14 +60,7 @@ namespace Match3
                 yield return null;
             }
 
-            if (_didWin)
-            {
-                hud.OnGameWin(currentScore);
-            }
-            else
-            {
-                hud.OnGameLose();
-            }
+            hud.OnGameDone();
         }
     }
 }

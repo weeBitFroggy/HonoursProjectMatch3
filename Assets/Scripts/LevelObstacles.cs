@@ -21,8 +21,6 @@
             }
 
             hud.SetLevelType(type);
-            hud.SetScore(currentScore);
-            hud.SetTarget(_numObstaclesLeft);
             hud.SetRemaining(numMoves);
         }
 
@@ -34,7 +32,7 @@
 
             if (numMoves - _movesUsed == 0 && _numObstaclesLeft > 0)
             {
-                GameLose();
+                //GameLose();
             }
         }
 
@@ -47,12 +45,10 @@
                 if (obstacleTypes[i] != piece.Type) continue;
             
                 _numObstaclesLeft--;
-                hud.SetTarget(_numObstaclesLeft);
                 if (_numObstaclesLeft != 0) continue;
             
                 currentScore += ScorePerPieceCleared * (numMoves - _movesUsed);
-                hud.SetScore(currentScore);
-                GameWin();
+                //GameWin();
             }
         }
     }

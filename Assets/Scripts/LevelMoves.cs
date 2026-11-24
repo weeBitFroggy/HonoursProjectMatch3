@@ -13,8 +13,6 @@
             type = LevelType.Moves;
 
             hud.SetLevelType(type);
-            hud.SetScore(currentScore);
-            hud.SetTarget(targetScore);
             hud.SetRemaining(numMoves);
         }
 
@@ -28,11 +26,11 @@
         
             if (currentScore >= targetScore)
             {
-                GameWin();
+                //GameWin();
             }
             else
             {
-                GameLose();
+                //GameLose();
             }
         }
     }
