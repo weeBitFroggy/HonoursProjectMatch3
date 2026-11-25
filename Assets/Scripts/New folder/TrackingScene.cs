@@ -42,8 +42,6 @@ namespace Match3
                     return;
                 }
 
-                
-                Debug.LogWarning(_eyeTracker.LatestProcessedGazeData.CombinedGazeRayScreen.GetPoint(10));
 
                 //// Create an informational string.
                 //var info = string.Format("<color=yellow>{0}\nLatest hit object: {1}\nCalibration in progress: {2}\nSaving data: {3}\nPositioning guide visible: {4}</color>",
@@ -62,8 +60,10 @@ namespace Match3
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
                 {
-
+                    Debug.Log(hit.GetType().ToString());
+                    
                     _latestHitObject = hit.transform;
+                    Debug.Log(_latestHitObject.transform.position.ToString());
                 }
                 else
                 {
@@ -71,7 +71,7 @@ namespace Match3
                 }
 
 
-                Debug.Log(_latestHitObject.transform.position.ToString());
+                
 
             }
         }
