@@ -16,6 +16,8 @@ namespace Match3
             private GazeTrail _gazeTrail;
             private ScreenBasedSaveData _saveData;
 
+            private Transform _latestHitObject;
+
             // Start is called once before the first execution of Update after the MonoBehaviour is created
             void Start()
             {
@@ -52,6 +54,25 @@ namespace Match3
                 //    _saveData.SaveData ? "Yes" : "No");
 
                 //_text.text = info;
+
+                //validations need to go back in (gazetrailbase)
+                Ray ray = _eyeTracker.LatestProcessedGazeData.CombinedGazeRayScreen;
+
+
+                RaycastHit hit;
+                if (Physics.Raycast(ray, out hit))
+                {
+
+                    _latestHitObject = hit.transform;
+                }
+                else
+                {
+                    _latestHitObject = null;
+                }
+
+
+                Debug.Log(_latestHitObject.transform.position.ToString());
+
             }
         }
     }
