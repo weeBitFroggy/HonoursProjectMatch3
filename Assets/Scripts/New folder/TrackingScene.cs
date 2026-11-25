@@ -40,6 +40,8 @@ namespace Match3
                     return;
                 }
 
+                
+                Debug.LogWarning(_eyeTracker.LatestProcessedGazeData.CombinedGazeRayScreen.GetPoint(10));
 
                 //// Create an informational string.
                 //var info = string.Format("<color=yellow>{0}\nLatest hit object: {1}\nCalibration in progress: {2}\nSaving data: {3}\nPositioning guide visible: {4}</color>",
